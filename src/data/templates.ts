@@ -31,11 +31,7 @@ export type Template = {
 	 * placeholder URL. Templates without one show a "coming soon" state.
 	 */
 	liveDemoUrl?: string;
-	/**
-	 * Placeholder checkout anchor. Swap for a real Stripe/Gumroad/Lemon
-	 * Squeezy link before commercial launch — kept in one place so that's a
-	 * one-line change per template.
-	 */
+	/** Exact Getly product page for this template. */
 	purchaseUrl: string;
 	features: string[];
 	techStack: string[];
@@ -103,7 +99,7 @@ export const templates: Template[] = [
 		currency: 'USD',
 		status: 'available',
 		liveDemoUrl: 'https://noire-dining.netlify.app',
-		purchaseUrl: '#purchase-noire',
+		purchaseUrl: 'https://www.getly.store/product/noir-editorial-fine-dining-restaurant-template',
 		heroVideo: '/market/noire/hero/noire-hero.mp4',
 		heroPoster: '/market/noire/gallery/desktop-homepage.png',
 		previewImage: '/market/noire/gallery/desktop-homepage.png',
@@ -156,7 +152,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-estatex',
+		purchaseUrl: 'https://www.getly.store/product/estatex-editorial-luxury-real-estate-template',
 		liveDemoUrl: 'https://estatex-realestate.netlify.app',
 		heroVideo: '/market/estatex/hero/estatex-hero.mp4',
 		heroPoster: '/market/estatex/dekstop-home.png',
@@ -213,7 +209,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-azura',
+		purchaseUrl: 'https://www.getly.store/product/azura-cinematic-resort-hotel',
 		liveDemoUrl: 'https://azura-hotel.netlify.app',
 		heroVideo: '/market/azura/hero/azura-hero.mp4',
 		heroPoster: '/market/azura/desktop-home.png',
@@ -267,7 +263,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-arcana',
+		purchaseUrl: 'https://www.getly.store/product/arcana-architecture-studio-website-template',
 		liveDemoUrl: 'https://arcana-architecture.netlify.app',
 		heroVideo: '/market/arcana/hero/arcana-hero.mp4',
 		heroPoster: '/market/arcana/desktop-home.png',
@@ -321,7 +317,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-velora',
+		purchaseUrl: 'https://www.getly.store/product/velora-creative-agency-portfolio-template',
 		liveDemoUrl: 'https://velora-studioscreative.netlify.app',
 		heroVideo: '/market/velora/hero/velora-hero.mp4',
 		heroPoster: '/market/velora/desktop-home.png',
@@ -375,7 +371,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-forge',
+		purchaseUrl: 'https://www.getly.store/product/forge-performance-training-studio-template',
 		liveDemoUrl: 'https://forge-muscle.netlify.app',
 		heroVideo: '/market/forge/hero/forge-hero.mp4',
 		heroPoster: '/market/forge/desktop-home.png',
@@ -429,7 +425,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-atelier',
+		purchaseUrl: 'https://www.getly.store/product/https-atelier-fashionhouse-netlify-app',
 		liveDemoUrl: 'https://atelier-fashionhouse.netlify.app',
 		heroVideo: '/market/atelier/hero/atelier-hero.mp4',
 		heroPoster: '/market/atelier/desktop-home.png',
@@ -486,7 +482,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-syntra',
+		purchaseUrl: 'https://www.getly.store/product/syntra-connected-learning-education-website-template',
 		liveDemoUrl: 'https://syntra-course.netlify.app',
 		heroVideo: '/market/syntra/hero/syntra-hero.mp4',
 		heroPoster: '/market/syntra/desktop-home.png',
@@ -540,7 +536,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-vanta',
+		purchaseUrl: 'https://www.getly.store/product/vanta-cinematic-3d-automotive-website-template',
 		liveDemoUrl: 'https://vanta-automotive.netlify.app',
 		heroVideo: '/market/vanta/hero/vanta-hero.mp4',
 		heroPoster: '/market/vanta/desktop-home.png',
@@ -594,7 +590,7 @@ export const templates: Template[] = [
 		price: 20,
 		currency: 'USD',
 		status: 'available',
-		purchaseUrl: '#purchase-lumora',
+		purchaseUrl: 'https://www.getly.store/product/lumora-interactive-grooming-studio-template',
 		liveDemoUrl: 'https://lumora-grooming.netlify.app',
 		heroVideo: '/market/lumora/hero/lumora-hero.mp4',
 		heroPoster: '/market/lumora/desktop-home.png',
@@ -649,7 +645,7 @@ export const templates: Template[] = [
 		currency: 'USD',
 		status: 'available',
 		liveDemoUrl: 'https://neural-dashboardproject.netlify.app/dashboard',
-		purchaseUrl: '#purchase-neural',
+		purchaseUrl: 'https://www.getly.store/product/projectly-saas-project-team-operations-frontend',
 		heroVideo: '/market/neural/hero/projectly-hero.mp4',
 		heroPoster: '/market/neural/desktop-home.png',
 		previewImage: '/market/neural/desktop-home.png',
@@ -704,7 +700,7 @@ export const templates: Template[] = [
 		currency: 'USD',
 		status: 'available',
 		liveDemoUrl: 'https://nexora-dashboardsaas.netlify.app/',
-		purchaseUrl: '#purchase-nexora',
+		purchaseUrl: 'https://www.getly.store/product/nexora-ai-saas-dashboard-template',
 		heroVideo: '/market/nexora/hero/nexora-hero.mp4',
 		heroPoster: '/market/nexora/desktop-home.png',
 		previewImage: '/market/nexora/desktop-home.png',

@@ -125,7 +125,7 @@ const idText: Record<string, string> = {
 	'Visit Portfolio': 'Kunjungi Portofolio',
 	'The Collection': 'Koleksi',
 	'a little weird': 'sedikit unik',
-	'12 templates. 12 personalities.': '12 template. 12 karakter.',
+	'Distinct templates. Distinct personalities.': 'Template unik. Karakter berbeda.',
 	'Every template is its own visual world — pick the one that matches yours.':
 		'Setiap template punya dunia visualnya sendiri—pilih yang paling cocok denganmu.',
 	Journal: 'Jurnal',
@@ -901,7 +901,7 @@ Object.assign(idText, {
 		'Semua itu tidak salah. Itu tidak terlihat. Otak pengunjung telah melihatnya berkali-kali sehingga berhenti membacanya sebagai sebuah pilihan.',
 	'Why Generic Templates Feel Forgettable':
 		'Mengapa Template Generik Terasa Terlupakan',
-	"The fix isn't more decoration — it's specificity. A restaurant site should feel like the restaurant. A gym site should feel like the gym. That's the whole premise of building ten templates as ten different worlds instead of one theme with ten color palettes.":
+	"The fix isn't more decoration — it's specificity. A restaurant site should feel like the restaurant. A gym site should feel like the gym. That's the whole premise of building templates as distinct worlds instead of one theme with ten color palettes.":
 		'Cara mengatasinya bukanlah lebih banyak dekorasi — melainkan kekhususan. Situs restoran harus terasa seperti restoran. Situs gym harus terasa seperti gym. Itulah inti dari pembuatan sepuluh templat sebagai sepuluh dunia berbeda, bukan satu tema dengan sepuluh palet warna.',
 	"Open ten template marketplaces and you'll see the same hero four different ways: big headline, subtext, two buttons, a stock photo of someone laughing at a laptop.":
 		'Buka sepuluh pasar templat dan kamu akan melihat hero yang sama dalam empat cara berbeda: judul besar, subteks, dua tombol, foto stok seseorang menertawakan laptop.',
@@ -915,8 +915,8 @@ Object.assign(idText, {
 	'Browse Collection': 'Jelajahi Koleksi',
 	'Template Stories': 'Cerita di Balik Template',
 	'a website with a point of view': 'website dengan sudut pandang',
-	'Twelve templates. Twelve different worlds.':
-		'Dua belas template. Dua belas dunia yang berbeda.',
+	'Distinct templates. Different worlds.':
+		'Template unik. Dunia berbeda.',
 	'Studio Notes': 'Catatan Studio',
 	'Oddlyrinaldi Journal / Design Philosophy':
 		'Jurnal Oddlyrinaldi / Filosofi Desain',
@@ -1374,7 +1374,7 @@ export const copy = {
 				dreamers, and digital explorers.
 				<br />
 				<br />
-				12 unique templates. 12 different worlds. One collection.
+				Distinct templates. Different worlds. One collection.
 			</>
 		),
 		explore: 'Explore Collection',
@@ -1382,9 +1382,9 @@ export const copy = {
 		featured: 'Featured Templates',
 		twelve: (
 			<>
-				12 Templates.
+				Distinct Templates.
 				<br />
-				12 Personalities.
+				Distinct Personalities.
 			</>
 		),
 		featuredDescription:
@@ -1435,7 +1435,7 @@ export const copy = {
 				berani, para pemimpi, dan penjelajah dunia digital.
 				<br />
 				<br />
-				12 template unik. 12 dunia berbeda. Satu koleksi.
+				Template unik. Dunia berbeda. Satu koleksi.
 			</>
 		),
 		explore: 'Jelajahi Koleksi',
@@ -1443,9 +1443,9 @@ export const copy = {
 		featured: 'Template Pilihan',
 		twelve: (
 			<>
-				12 Template.
+				Template Unik.
 				<br />
-				12 Karakter.
+				Karakter Berbeda.
 			</>
 		),
 		featuredDescription:

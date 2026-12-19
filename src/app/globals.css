@@ -122,3 +122,15 @@ body {
 html[data-intro-seen] .intro-curtain {
   display: none;
 }
+
+/* A native modal lives above the custom cursor layer. Keep its pointer visible. */
+html.has-custom-cursor dialog.purchase-dialog,
+html.has-custom-cursor dialog.purchase-dialog * {
+  cursor: auto !important;
+}
+html.has-custom-cursor dialog.purchase-dialog a,
+html.has-custom-cursor dialog.purchase-dialog button,
+html.has-custom-cursor dialog.purchase-dialog a *,
+html.has-custom-cursor dialog.purchase-dialog button * {
+  cursor: pointer !important;
+}
