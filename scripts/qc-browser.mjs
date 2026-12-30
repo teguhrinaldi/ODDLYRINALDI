@@ -3,6 +3,10 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { mkdir } from 'node:fs/promises';
+const artifacts=resolve('out','__qc-visual');
+await mkdir(artifacts,{recursive:true});
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(process.env.PLAYWRIGHT_MODULE).href : 'playwright');
 const root=resolve('out');
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.txt':'text/plain','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.ttf':'font/ttf','.mp4':'video/mp4','.ico':'image/x-icon'};
@@ -21,7 +25,12 @@ let browser;
 const failures=[];
 async function walk(dir){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(resolve(dir,e.name)):[resolve(dir,e.name)]))).flat();}
 try{
- browser=await chromium.launch({headless:true});
+ if(process.env.QC_BROWSER_ROOT){
+   const requireTool=createRequire(resolve(process.env.QC_BROWSER_ROOT,'package.json'));
+   const imported=await import(pathToFileURL(requireTool.resolve('@sparticuz/chromium')).href);
+   const binary=imported.default?.default || imported.default || imported;
+   browser=await chromium.launch({headless:true,executablePath:await binary.executablePath(),args:binary.args});
+ }else browser=await chromium.launch({headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  await context.addInitScript(()=>{sessionStorage.setItem('oddly-intro-seen','1');});
  const page=await context.newPage();
@@ -32,17 +41,22 @@ try{
   for(const [width,height] of [[320,568],[375,667],[390,844],[667,375],[768,1024],[993,800],[1024,768],[1280,800],[1320,800],[1440,900],[1920,1080]]){
    await page.setViewportSize({width,height});await visit('/');
    const lang=page.locator('header button').filter({hasText:new RegExp('^'+language+'$')});await lang.click();
-   await page.waitForTimeout(200);
+   await page.waitForTimeout(300);
+   assert.equal(await lang.getAttribute('aria-pressed'),'true','language selection');
    const boxes=await page.locator('header nav').evaluate(nav=>Array.from(nav.children).filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};}));
    assert.ok(boxes.every(b=>b.left>=-1&&b.right<=width+1),JSON.stringify({width,language,boxes}));
    for(let i=1;i<boxes.length;i++)assert.ok(boxes[i-1].right<=boxes[i].left+1,JSON.stringify({width,language,boxes}));
    const menu=page.getByRole('button',{name:'Open menu'});await menu.click();await page.locator('#site-menu').waitFor();
    await page.locator('#site-menu a').last().scrollIntoViewIfNeeded();await page.keyboard.press('Escape');await page.locator('#site-menu').waitFor({state:'detached'});
+   if([320,993,1440].includes(width))await page.screenshot({path:resolve(artifacts,'home-'+width+'-'+language+'.png')});
    console.log('PASS responsive header/menu',width,height,language);
   }
  }
- await page.setViewportSize({width:1440,height:900});await visit('/templates');
- await page.locator('header button').filter({hasText:/^EN$/}).click();
+ await page.setViewportSize({width:1440,height:900});await visit('/');
+ await page.getByRole('button',{name:'Open menu'}).click();await page.locator('#site-menu a[href="/templates"]').first().click();await page.waitForURL('**/templates');await page.locator('#site-menu').waitFor({state:'detached'});
+ await visit('/templates');
+ await page.locator('header button').filter({hasText:/^EN$/}).click();await page.waitForTimeout(300);
+ await page.screenshot({path:resolve(artifacts,'catalog.png')});
  const templateRoutes=await page.locator('a[href^="/templates/"]').evaluateAll(as=>[...new Set(as.map(a=>a.getAttribute('href')))]);
  assert.equal(templateRoutes.length,14,'catalog product count');
  for(const route of templateRoutes){
@@ -50,12 +64,13 @@ try{
   const button=page.locator('button[aria-haspopup="dialog"]');await button.click();
   const dialog=page.locator('dialog[open]');await dialog.waitFor();
   const urls=await dialog.locator('a').evaluateAll(as=>as.map(a=>a.href));
+  if(/waymark|formant/.test(route))await page.screenshot({path:resolve(artifacts,route.split('/').pop()+'-purchase.png')});
   assert.ok(urls.some(u=>/getly[.]store/.test(u)),route+' Getly');
   assert.ok(urls.some(u=>/wa[.]me|api[.]whatsapp[.]com/.test(u)),route+' WhatsApp');
   await page.keyboard.press('Escape');await dialog.waitFor({state:'detached'});
   console.log('PASS product, purchase dialog, links:',route,urls.join(' | '));
  }
- await visit('/journal');
+ await visit('/journal');await page.screenshot({path:resolve(artifacts,'journal.png')});
  const journalRoutes=await page.locator('a[href^="/journal/"]').evaluateAll(as=>[...new Set(as.map(a=>a.getAttribute('href')))]);
  assert.ok(journalRoutes.length>=14,'journal entries');
  for(const route of journalRoutes){await visit(route);console.log('PASS journal',route);}
