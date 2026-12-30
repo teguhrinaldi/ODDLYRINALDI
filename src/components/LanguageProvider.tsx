@@ -1233,19 +1233,26 @@ Object.assign(idText, {
 	'15+ pages': '15+ halaman',
 });
 
-type OriginalTextMap = WeakMap<Text, string>;
-type OriginalAttributeMap = WeakMap<Element, Map<string, string>>;
+type TranslationRecord = { original: string; applied: string };
+type OriginalTextMap = WeakMap<Text, TranslationRecord>;
+type OriginalAttributeMap = WeakMap<Element, Map<string, TranslationRecord>>;
 
 function translateTextNode(
 	node: Text,
 	language: Language,
 	originalText: OriginalTextMap,
 ) {
-	if (!originalText.has(node)) originalText.set(node, node.data);
-	const original = originalText.get(node)!;
+	if (node.parentElement?.closest('script,style,noscript,textarea,[contenteditable=true]')) return;
+	const prior = originalText.get(node);
+	// Keep the source only when the DOM still contains our own last write.
+	// React-rendered updates (language or dynamic state) become the new source.
+	const original = prior && node.data === prior.applied ? prior.original : node.data;
 	const key = original.replace(/\s+/g, ' ').trim();
 	const localized = language === 'id' ? idText[key] : undefined;
-	const translated = localized ? original.replace(key, localized) : original;
+	const translated = localized
+		? `${original.match(/^\s*/)?.[0] ?? ''}${localized}${original.match(/\s*$/)?.[0] ?? ''}`
+		: original;
+	originalText.set(node, { original, applied: translated });
 	if (node.data !== translated) node.data = translated;
 }
 
@@ -1262,10 +1269,11 @@ function translateElementAttributes(
 			originals = new Map();
 			originalAttributes.set(element, originals);
 		}
-		if (!originals.has(attribute)) originals.set(attribute, value);
-		const original = originals.get(attribute)!;
+		const prior = originals.get(attribute);
+		const original = prior && value === prior.applied ? prior.original : value;
 		const translated =
 			language === 'id' ? (idText[original] ?? original) : original;
+		originals.set(attribute, { original, applied: translated });
 		if (element.getAttribute(attribute) !== translated) {
 			element.setAttribute(attribute, translated);
 		}
@@ -1382,9 +1390,9 @@ export function LanguageProvider({
 		languageStore.getSnapshot,
 		languageStore.getServerSnapshot,
 	);
-	const originalText = useRef(new WeakMap<Text, string>());
+	const originalText = useRef(new WeakMap<Text, TranslationRecord>());
 	const originalAttributes = useRef(
-		new WeakMap<Element, Map<string, string>>(),
+		new WeakMap<Element, Map<string, TranslationRecord>>(),
 	);
 	const chooseLanguage = useCallback((next: Language) => {
 		languageStore.setLanguage(next);
@@ -1413,13 +1421,34 @@ export function LanguageProvider({
 				for (const added of record.addedNodes) translate(added);
 			}
 		});
-		translate(document.body);
-		observer.observe(document.body, {
-			subtree: true,
-			childList: true,
-			characterData: true,
-		});
-		return () => observer.disconnect();
+		// Leave the server-rendered DOM untouched until initial hydration and
+		// pending child mounts have settled. This also keeps locale changes
+		// from racing Next.js's streamed client boundaries.
+		let cancelled = false;
+		let frame = 0;
+		let timer = 0;
+		const start = () => {
+			frame = window.requestAnimationFrame(() => {
+				timer = window.setTimeout(() => {
+					if (cancelled) return;
+					translate(document.body);
+					observer.observe(document.body, {
+						subtree: true,
+						childList: true,
+						characterData: true,
+					});
+				}, 100);
+			});
+		};
+		if (document.readyState === 'complete') start();
+		else window.addEventListener('load', start, { once: true });
+		return () => {
+			cancelled = true;
+			window.removeEventListener('load', start);
+			window.cancelAnimationFrame(frame);
+			window.clearTimeout(timer);
+			observer.disconnect();
+		};
 	}, [language]);
 	const contextValue = useMemo(
 		() => ({ language, setLanguage: chooseLanguage }),

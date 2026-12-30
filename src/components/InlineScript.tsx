@@ -1,11 +1,5 @@
-'use client';
-
 export default function InlineScript({ html }: { readonly html: string }) {
-	return (
-		<script
-			type={typeof window === 'undefined' ? 'text/javascript' : 'text/plain'}
-			suppressHydrationWarning
-			dangerouslySetInnerHTML={{ __html: html }}
-		/>
-	);
+  // Render the same script on the server and in the hydrated document.
+  // The early marker only reads sessionStorage and updates an HTML data attribute.
+  return <script type="text/javascript" dangerouslySetInnerHTML={{ __html: html }} />;
 }

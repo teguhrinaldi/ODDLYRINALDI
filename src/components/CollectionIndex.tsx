@@ -104,7 +104,7 @@ export default function CollectionIndex() {
             </ul>
           ))}
 
-          <FollowPreview template={hovered} cursor={cursor} reduce={reduce} />
+          <FollowPreview template={hovered} cursor={cursor} />
           <PointingCat reduce={reduce} active={hovered !== null} />
         </div>
 
@@ -118,19 +118,18 @@ export default function CollectionIndex() {
 function FollowPreview({
   template,
   cursor,
-  reduce,
 }: {
   template: Template | null;
   cursor: { x: number; y: number };
-  reduce: boolean | null;
 }) {
-  if (reduce) return null;
+  // The initial DOM must be identical during hydration. CSS handles the
+  // reduced-motion preference without removing a server-rendered element.
   const dark = template ? template.tint.startsWith("#2") || template.tint.startsWith("#1") : false;
 
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none absolute z-20 hidden h-24 w-32 -translate-x-1/2 translate-y-[-120%] items-center justify-center overflow-hidden rounded-md border border-ink/10 shadow-[0_18px_30px_-8px_rgba(0,0,0,0.35)] lg:flex"
+      className="pointer-events-none absolute z-20 hidden h-24 w-32 -translate-x-1/2 translate-y-[-120%] items-center justify-center overflow-hidden rounded-md border border-ink/10 shadow-[0_18px_30px_-8px_rgba(0,0,0,0.35)] lg:motion-safe:flex"
       style={{ left: cursor.x, top: cursor.y }}
       animate={{
         opacity: template ? 1 : 0,
