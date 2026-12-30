@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Caveat, Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import LivelyCritters from "@/components/LivelyCritters";
@@ -9,29 +9,37 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 import { introSeenScript } from "@/data/intro";
 import { site } from "@/data/site";
 
-const display = Bricolage_Grotesque({
+// Self-host the original OFL-licensed typefaces so the build never needs Google Fonts.
+const display = localFont({
+  src: "./fonts/BricolageGrotesque.ttf",
   variable: "--font-display-var",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: "500 800",
+  display: "swap",
 });
 
-const hand = Caveat({
+const hand = localFont({
+  src: "./fonts/Caveat.ttf",
   variable: "--font-hand-var",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "500 700",
+  display: "swap",
 });
 
-const sans = Inter({
+const sans = localFont({
+  src: "./fonts/Inter.ttf",
   variable: "--font-sans-var",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
-const serif = Playfair_Display({
+const serif = localFont({
+  src: [
+    { path: "./fonts/PlayfairDisplay.ttf", weight: "500 600", style: "normal" },
+    { path: "./fonts/PlayfairDisplay-Italic.ttf", weight: "500 600", style: "italic" },
+  ],
   variable: "--font-serif-var",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+  preload: false,
 });
 
 export const metadata: Metadata = {
