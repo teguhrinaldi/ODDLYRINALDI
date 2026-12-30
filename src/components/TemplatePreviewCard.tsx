@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import ArrowButton from "@/components/ui/ArrowButton";
 import { PlusDoodle } from "@/components/ui/Doodles";
-import { accentHex, Template } from "@/data/templates";
+import { accentHex, Template, templates } from "@/data/templates";
 
 type TemplatePreviewCardProps = {
   template: Template;
@@ -32,7 +32,7 @@ export default function TemplatePreviewCard({
       data-cursor="view"
     >
       <div className="mb-3 flex items-center justify-between text-xs font-medium text-ink/50">
-        <span>{String(template.index).padStart(2, "0")} / 10 — Specimen</span>
+        <span>{String(template.index).padStart(2, "0")} / {templates.length} — Specimen</span>
         <span className="uppercase tracking-[0.15em]">{template.category}</span>
       </div>
 

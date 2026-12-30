@@ -667,6 +667,88 @@ export const templateStories: TemplateStory[] = [
 		closingThought:
 			'NEXORA sells the workspace by showing it, not by describing it.',
 	},
+	{
+	  "slug": "waymark-the-world-is-still-wild",
+	  "templateSlug": "waymark",
+	  "eyebrow": "Outdoor / Adventure",
+	  "headline": "The World Is Still Wild",
+	  "excerpt": "WAYMARK makes the act of discovering a route feel like opening a field journal — one contour line, landmark and decision at a time.",
+	  "date": "2026-12-30",
+	  "readingTime": "4 min read",
+	  "philosophy": "An expedition begins before the first step.",
+	  "intro": "An outdoor website can do more than show a photograph of a mountain. WAYMARK asks what happens when the map, the route and the decisions a traveler makes become the experience itself.",
+	  "sections": [
+	    {
+	      "heading": "The Idea",
+	      "paragraphs": [
+	        "The journey starts with curiosity. Instead of putting a destination behind a reservation form, WAYMARK gives visitors room to explore a landscape, understand elevation and compare illustrative routes before making a choice.",
+	        "The fieldbook extends that discovery into a useful ritual: collect a pin, make a note, and take stock of the gear you might need. The site is an expedition template, not real-world navigation software."
+	      ]
+	    },
+	    {
+	      "heading": "The Visual Language",
+	      "paragraphs": [
+	        "Forest green, warm paper and topographic lines recall printed field guides. Condensed headings and careful annotations give the journal a practical, editorial character rather than a glossy travel-advertising feel.",
+	        "The aim is to keep the storytelling tactile even on a small screen. Practical route information sits close to imagery, where it can help a visitor decide what to explore next."
+	      ]
+	    },
+	    {
+	      "heading": "The Interaction",
+	      "paragraphs": [
+	        "A trail theatre brings the route to life with interactive terrain and playback. A two-dimensional route map preserves the same sense of progress without requiring a device to render 3D.",
+	        "Comparison views and the local fieldbook turn exploration into a sequence of meaningful actions. They are there to help visitors orient themselves, not just to make a screenshot look impressive."
+	      ]
+	    },
+	    {
+	      "heading": "Who It Is For",
+	      "paragraphs": [
+	        "Expedition operators, hiking guides and adventure travel brands that want their digital home to feel as thoughtful as their outdoor experiences. The editable sample expeditions are fictional and should be replaced with accurate, reviewed information for real use."
+	      ]
+	    }
+	  ],
+	  "closingThought": "WAYMARK is an invitation to explore, not just another destination page."
+	},
+	{
+	  "slug": "formant-the-ritual-of-listening",
+	  "templateSlug": "formant",
+	  "eyebrow": "Music / Record Label",
+	  "headline": "The Ritual of Listening",
+	  "excerpt": "FORMANT makes the record label website a place to discover, listen and collect — rather than a catalog that sends you somewhere else.",
+	  "date": "2026-12-30",
+	  "readingTime": "4 min read",
+	  "philosophy": "A record deserves more than a play button.",
+	  "intro": "The best part of discovering a record is rarely just the sound. There is the sleeve, the credits, the anticipation of dropping a needle, and the moment a new artist becomes familiar. FORMANT is built around that wider experience.",
+	  "sections": [
+	    {
+	      "heading": "The Idea",
+	      "paragraphs": [
+	        "A label has a point of view, and its archive should make that point of view visible. FORMANT places the catalog, artists and editorial stories in the same environment as the listening tools.",
+	        "Visitors can browse a release, move into the listening room and keep exploring the label. The template is designed for discovery, not for reducing music to a list of files."
+	      ]
+	    },
+	    {
+	      "heading": "The Visual Language",
+	      "paragraphs": [
+	        "High contrast, assertive typography and record artwork create a visual language closer to a sleeve and a music publication than a corporate landing page.",
+	        "The visual hierarchy leaves space for the artists' work. A precise UI lets the expressive artwork carry the identity, rather than forcing every release to look like the same card."
+	      ]
+	    },
+	    {
+	      "heading": "The Interaction",
+	      "paragraphs": [
+	        "The virtual turntable makes listening a deliberate gesture. Radio programs, audio visualization and a pressing studio extend the experience from hearing a record to exploring how a record might be presented.",
+	        "Those interactions are supported by a structured fictional catalog. The template can run as a static site, and its artwork and audio should be replaced or cleared for a real label's publication."
+	      ]
+	    },
+	    {
+	      "heading": "Who It Is For",
+	      "paragraphs": [
+	        "Independent labels, artists and music-focused studios that want a distinctive site with its own editorial and listening culture, rather than a portfolio with an embedded playlist."
+	      ]
+	    }
+	  ],
+	  "closingThought": "FORMANT is a website that treats listening as something worth staying for."
+	}
 ];
 
 export function getTemplateStoryBySlug(

@@ -63,6 +63,8 @@ export type Template = {
 	 * /public/market/{slug}/gallery) shown in the detail-page gallery.
 	 */
 	gallery: { src: string; label: string }[];
+	/** Landscape artwork uses a wide gallery instead of a portrait mobile slot. */
+	galleryLayout?: 'landscape';
 	/** Four-word personality line, e.g. "Dark, sensual, theatrical, culinary." */
 	personalityTraits: string;
 	/** "Why this template" narrative shown in the Template Story section. */
@@ -738,6 +740,142 @@ export const templates: Template[] = [
 			'3 months of free updates',
 		],
 	},
+	{
+	  "index": 13,
+	  "slug": "waymark",
+	  "name": "WAYMARK",
+	  "category": "Outdoor / Adventure",
+	  "personality": "Wild but deliberate",
+	  "accent": "orange",
+	  "tint": "#192e26",
+	  "shortDescription": "An interactive expedition website that turns route discovery into an adventure.",
+	  "description": "WAYMARK takes the language of a field journal — contour lines, forest green, warm paper and practical details — and makes it interactive. Explore an illustrative landscape, compare expeditions, and assemble a personal fieldbook before setting out.",
+	  "tags": [
+	    "Adventure",
+	    "Expeditions",
+	    "3D",
+	    "Interactive"
+	  ],
+	  "price": 29,
+	  "currency": "USD",
+	  "status": "available",
+	  "liveDemoUrl": "https://waymark-oddlyrinaldi.pages.dev/",
+	  "purchaseUrl": "https://www.getly.store/product/waymark-interactive-3d-expedition-outdoor-website-template",
+	  "previewImage": "/market/waymark/desktop-home.jpg",
+	  "galleryLayout": "landscape",
+	  "gallery": [
+	    {
+	      "src": "/market/waymark/gallery/expeditions.jpg",
+	      "label": "Expedition catalog"
+	    },
+	    {
+	      "src": "/market/waymark/gallery/terrain.jpg",
+	      "label": "Interactive terrain"
+	    },
+	    {
+	      "src": "/market/waymark/gallery/fieldbook.jpg",
+	      "label": "Personal fieldbook"
+	    }
+	  ],
+	  "personalityTraits": "Wild, tactile, purposeful, adventurous.",
+	  "story": {
+	    "concept": "A field guide you can explore, rather than a brochure you merely scroll through.",
+	    "audience": "Expedition operators, outdoor guides, adventure travel brands and developers building outdoor experiences.",
+	    "experience": "Follow an elevation profile into interactive 3D terrain, compare six illustrative routes, then collect plans in a local fieldbook.",
+	    "signature": "The 2D route map and 3D trail theatre share the same route story, so discovery does not depend on WebGL.",
+	    "useCase": "Best for an outdoor or expedition brand that wants discovery and preparation to feel as considered as the trip itself."
+	  },
+	  "features": [
+	    "Interactive 3D terrain with 2D map fallback and route playback",
+	    "Elevation profiles, expedition filters and route comparison",
+	    "Six illustrative expeditions, atlas, guides and field notes",
+	    "Local fieldbook with pins, notes, packing checklist and printable field sheet",
+	    "62 pre-rendered pages and responsive layouts",
+	    "Illustrative route data and inquiry preview; no live navigation, booking or payments"
+	  ],
+	  "techStack": [
+	    "React",
+	    "TypeScript",
+	    "Vite",
+	    "Three.js",
+	    "Radix UI"
+	  ],
+	  "included": [
+	    "Editable source ZIP with local assets and lockfile",
+	    "Prebuilt static website ZIP",
+	    "Setup, customization and deployment documentation",
+	    "START-HERE guide and checksums"
+	  ]
+	},
+	{
+	  "index": 14,
+	  "slug": "formant",
+	  "name": "FORMANT",
+	  "category": "Music / Record Label",
+	  "personality": "Loud in all the right places",
+	  "accent": "yellow",
+	  "tint": "#191916",
+	  "shortDescription": "A record label template built around the ritual of listening, collecting and discovering music.",
+	  "description": "FORMANT is an independent record label, archive and listening room in one Next.js template. Pull a record from its sleeve, explore artists and releases, tune into radio programs, or design a custom pressing. Bold type and high-contrast artwork keep the interface rooted in record culture.",
+	  "tags": [
+	    "Music",
+	    "Record Label",
+	    "Audio",
+	    "Interactive"
+	  ],
+	  "price": 24.99,
+	  "currency": "USD",
+	  "status": "available",
+	  "liveDemoUrl": "https://formant-oddlyrinaldi.pages.dev/",
+	  "purchaseUrl": "https://www.getly.store/product/formant-3-0-interactive-record-label-music-website-template-for-next-js",
+	  "previewImage": "/market/formant/desktop-home.jpg",
+	  "mobileImage": "/market/formant/template-mobile/mobile-home.jpg",
+	  "gallery": [
+	    {
+	      "src": "/market/formant/desktop-home.jpg",
+	      "label": "Homepage"
+	    },
+	    {
+	      "src": "/market/formant/gallery/desktop-inner.jpg",
+	      "label": "Virtual turntable"
+	    },
+	    {
+	      "src": "/market/formant/template-mobile/mobile-home.jpg",
+	      "label": "Mobile"
+	    }
+	  ],
+	  "personalityTraits": "Bold, tactile, experimental, rhythmic.",
+	  "story": {
+	    "concept": "Treat the label website like a place to spend time with records, not a grid of album covers.",
+	    "audience": "Independent record labels, musicians, creative studios and developers building music-focused websites.",
+	    "experience": "Discover releases, cue the virtual turntable, explore scheduled radio and experiment with a customizable record sleeve.",
+	    "signature": "The interface turns the familiar physical gesture of pulling out and playing a record into a digital listening ritual.",
+	    "useCase": "Best for a label or artist collective that wants its catalog, editorial voice and listening experience to belong to the same world."
+	  },
+	  "features": [
+	    "Searchable record archive with artist and release pages",
+	    "Virtual turntable and six daily radio programs",
+	    "Signal Room visualization, audio mixer and Pressing Studio",
+	    "Editorial journal, events and external shop links",
+	    "Editable fictional catalog with 8 artists, 16 releases and 48 tracks",
+	    "Static export; replace sample artwork and audio before publishing unless licensed"
+	  ],
+	  "techStack": [
+	    "Next.js",
+	    "React",
+	    "TypeScript",
+	    "Tailwind CSS",
+	    "Motion",
+	    "Three.js",
+	    "Radix UI"
+	  ],
+	  "included": [
+	    "Editable Next.js and TypeScript source",
+	    "Sample catalog and media",
+	    "Setup and customization guides",
+	    "Commercial template license"
+	  ]
+	}
 ];
 
 export const accentHex: Record<TemplateAccent, string> = {
@@ -751,7 +889,7 @@ export const accentHex: Record<TemplateAccent, string> = {
 	teal: '#2dd4bf',
 };
 
-export const featuredTemplates = templates.slice(0, 4);
+export const featuredTemplates = [...templates.slice(-2), ...templates.slice(0, 4)];
 
 export function getTemplateBySlug(slug: string): Template | undefined {
 	return templates.find((t) => t.slug === slug);

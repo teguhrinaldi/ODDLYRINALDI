@@ -30,7 +30,7 @@ export default function TemplateStoryArticle({
       <div className="relative mt-10 aspect-16/9 overflow-hidden rounded-2xl border border-ink/10">
         <Image
           src={template.previewImage}
-          alt={`Preview of the ${template.name} template's homepage`}
+          alt={`Preview of the ${template.name} template`}
           fill
           sizes="(min-width: 1024px) 760px, 90vw"
           className="object-cover"

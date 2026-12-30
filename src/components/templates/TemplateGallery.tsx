@@ -16,6 +16,17 @@ export default function TemplateGallery({ template }: { template: Template }) {
   const accent = accentHex[template.accent];
   const [homepage, inner, mobile] = template.gallery;
 
+  if (template.galleryLayout === "landscape") {
+    return (
+      <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:items-start lg:gap-5">
+        <StarDoodle className="pointer-events-none absolute -top-8 left-[6%] hidden h-5 w-5 lg:block" style={{ color: accent }} />
+        {template.gallery.map((image, index) => (
+          <GalleryTile key={image.src} image={image} reduce={reduce} className="aspect-[16/10] bg-paper" delay={index * 0.1} contain />
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.55fr] lg:items-start lg:gap-5">
       <StarDoodle
@@ -46,11 +57,13 @@ function GalleryTile({
   reduce,
   className,
   delay,
+  contain = false,
 }: {
   image: { src: string; label: string };
   reduce: boolean | null;
   className: string;
   delay: number;
+  contain?: boolean;
 }) {
   return (
     <motion.figure
@@ -65,7 +78,7 @@ function GalleryTile({
         alt={`${image.label} preview for this template`}
         fill
         sizes="(min-width: 1024px) 480px, 90vw"
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        className={contain ? "object-contain" : "object-cover transition-transform duration-700 ease-out group-hover:scale-105"}
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <figcaption className="absolute bottom-3 left-3 rounded-full bg-ink/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-cream backdrop-blur-sm">

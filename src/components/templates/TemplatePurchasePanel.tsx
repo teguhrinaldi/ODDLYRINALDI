@@ -15,6 +15,7 @@ export default function TemplatePurchasePanel({
 	const { language } = useLanguage();
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const isIndonesian = language === 'id';
+	const includesUpdates = template.included.includes('3 months of free updates');
 	const productName = template.slug === 'neural' ? 'Projectly (NEURAL)' : template.name;
 	const message = isIndonesian
 		? `Halo Oddlyrinaldi! Saya tertarik membeli ${productName} (${template.price} USD). Bagaimana cara pembeliannya?`
@@ -118,9 +119,9 @@ export default function TemplatePurchasePanel({
 			</dialog>
 
 			<p className="mt-5 text-xs leading-relaxed text-ink/45">
-				{language === 'id'
-					? 'Dikirim langsung. Termasuk seluruh source code, dan pembaruan gratis selama 3 bulan.'
-					: 'Instant delivery. Full source code,  and 3 months of free updates included.'}
+				{includesUpdates
+					? (isIndonesian ? 'Dikirim langsung. Termasuk seluruh source code, dan pembaruan gratis selama 3 bulan.' : 'Instant delivery. Full source code and 3 months of free updates included.')
+					: (isIndonesian ? 'Dikirim langsung. Termasuk source code dan panduan instalasi.' : 'Instant delivery. Source code and setup documentation included.')}
 			</p>
 		</div>
 	);

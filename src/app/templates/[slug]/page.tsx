@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/Doodles";
 import { getRelatedTemplates, getTemplateBySlug, templates } from "@/data/templates";
 import { site } from "@/data/site";
+import { templateStories } from "@/data/journal";
 
 export function generateStaticParams() {
   return templates.map((t) => ({ slug: t.slug }));
@@ -56,6 +57,7 @@ export default async function TemplatePage({
   if (!template) notFound();
 
   const related = getRelatedTemplates(template.slug, 3);
+  const journalStory = templateStories.find((story) => story.templateSlug === template.slug);
 
   return (
     <>
@@ -86,7 +88,7 @@ export default async function TemplatePage({
             <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.25em] text-ink/50">
-                  {String(template.index).padStart(2, "0")} / 10 — {template.category}
+                  {String(template.index).padStart(2, "0")} / {templates.length} — {template.category}
                 </p>
                 <h1 className="mt-4 font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-ink sm:text-6xl">
                   {template.name}
@@ -118,7 +120,7 @@ export default async function TemplatePage({
                       <TemplateBrowserPreview template={template} />
                     </div>
 
-                    <TemplateMobilePreview template={template} />
+                    {template.mobileImage && <TemplateMobilePreview template={template} />}
                   </div>
 
                   {/*
@@ -165,8 +167,7 @@ export default async function TemplatePage({
               </HandwrittenNote>
             </div>
             <p className="mt-2 max-w-md text-sm text-ink/50">
-              Temporary preview imagery — real product screenshots replace
-              these before launch.
+              Explore the template’s visual details and key experiences.
             </p>
             <div className="mt-8">
               <TemplateGallery template={template} />
@@ -195,6 +196,11 @@ export default async function TemplatePage({
               <StoryCard label="Signature detail" body={template.story.signature} />
               <StoryCard label="Best used for" body={template.story.useCase} />
             </div>
+            {journalStory && (
+              <Link href={`/journal/${journalStory.slug}`} data-cursor="read" className="mt-8 inline-flex items-center gap-2 rounded-full border border-cream/30 px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-cream hover:text-ink">
+                Read the design story <span aria-hidden="true">↗</span>
+              </Link>
+            )}
           </div>
         </section>
 
