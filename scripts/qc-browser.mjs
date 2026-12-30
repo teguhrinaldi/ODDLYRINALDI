@@ -93,5 +93,12 @@ try{
  const contact=page.locator('form').first();
  if(await contact.count()){await contact.locator('button[type="submit"]').click();assert.ok(await contact.locator('[aria-invalid="true"]').count()>0,'contact validation');console.log('PASS contact validation');}
  assert.deepEqual([...new Set(failures)],[],'browser errors or missing local resources');
+ const normal=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+ const normalPage=await normal.newPage();const normalErrors=[];
+ normalPage.on('pageerror',e=>normalErrors.push(e.message));await normalPage.goto(base+'/',{waitUntil:'domcontentloaded'});
+ const normalIntro=normalPage.locator('.intro-curtain');await normalIntro.locator('button').first().click();await normalIntro.waitFor({state:'hidden'});
+ await normalPage.locator('#collection').scrollIntoViewIfNeeded();await normalPage.locator('#collection a').first().hover();await normalPage.waitForTimeout(400);
+ assert.deepEqual(normalErrors,[],'normal-motion home browser errors');await normal.close();
+ console.log('PASS normal-motion home and hover');
  console.log('QC PASSED:',routes.length,'static routes,',templateRoutes.length,'products,',journalRoutes.length,'journal entries, 22 viewport/language cases');
 }finally{await browser?.close();server.close();}
