@@ -32,11 +32,22 @@ try{
    browser=await chromium.launch({headless:true,executablePath:await binary.executablePath(),args:binary.args});
  }else browser=await chromium.launch({headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
- await context.addInitScript(()=>{sessionStorage.setItem('oddly-intro-seen','1');});
+
  const page=await context.newPage();
  page.on('pageerror',e=>failures.push('Page error: '+e.message));
  page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failures.push(r.status()+' '+r.url());});
- async function visit(route){const res=await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200,route);await page.locator('header nav').waitFor();await page.evaluate(()=>document.fonts.ready); }
+ let firstVisit=true;
+ async function visit(route){
+   const res=await page.goto(base+route,{waitUntil:'load'});assert.equal(res.status(),200,route);await page.locator('header nav').waitFor();
+   const intro=page.locator('.intro-curtain');
+   if(firstVisit){
+     await intro.waitFor({state:'visible',timeout:10000});
+     await intro.locator('button').first().click();
+     await intro.waitFor({state:'hidden',timeout:12000});
+     console.log('PASS first-visit intro and language selection');firstVisit=false;
+   }else await intro.waitFor({state:'hidden',timeout:12000});
+   await page.evaluate(()=>document.fonts.ready);
+ }
  for(const language of ['EN','ID']){
   for(const [width,height] of [[320,568],[375,667],[390,844],[667,375],[768,1024],[993,800],[1024,768],[1280,800],[1320,800],[1440,900],[1920,1080]]){
    await page.setViewportSize({width,height});await visit('/');
@@ -76,6 +87,9 @@ try{
  for(const route of journalRoutes){await visit(route);console.log('PASS journal',route);}
  const routes=(await walk(root)).filter(f=>f.endsWith('.html')&&!f.includes(sep+'_next'+sep)&&!['404.html','500.html','_not-found.html'].includes(f.split(sep).pop())).map(f=>'/'+f.slice(root.length+1).split(sep).join('/').replace(/(?:^|\/)index\.html$/,'').replace(/\.html$/,''));
  for(const route of routes){await visit(route);assert.ok((await page.title()).length,route+' title');console.log('PASS static route',route);}
+ await visit('/contact');
+ const contact=page.locator('form').first();
+ if(await contact.count()){await contact.locator('button[type="submit"]').click();assert.ok(await contact.locator('[aria-invalid="true"]').count()>0,'contact validation');console.log('PASS contact validation');}
  assert.deepEqual([...new Set(failures)],[],'browser errors or missing local resources');
  console.log('QC PASSED:',routes.length,'static routes,',templateRoutes.length,'products,',journalRoutes.length,'journal entries, 22 viewport/language cases');
 }finally{await browser?.close();server.close();}

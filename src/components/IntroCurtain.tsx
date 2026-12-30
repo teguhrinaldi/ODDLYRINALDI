@@ -25,6 +25,11 @@ export default function IntroCurtain() {
     // Already played this session: the CSS rule in globals.css keeps it hidden.
     if (html.dataset.introSeen !== undefined) return;
     try {
+      if (sessionStorage.getItem(INTRO_SEEN_KEY)) {
+        // Fallback for browsers that do not execute the early inline marker.
+        html.dataset.introSeen = "";
+        return;
+      }
       sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     } catch {
       // Storage blocked (private mode etc.) — the intro just plays again next time.
