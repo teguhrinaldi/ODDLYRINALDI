@@ -39,7 +39,7 @@ try{
  const visited=new Set();
  let firstVisit=true;
  async function visit(route){
-   const res=await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200,route);visited.add(route);await page.locator('header nav').waitFor();
+   const res=await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200,route);assert.ok((await page.title()).length,route+' title');visited.add(route);await page.locator('header nav').waitFor();
    const intro=page.locator('.intro-curtain');
    if(firstVisit){
      await intro.waitFor({state:'visible',timeout:10000});
@@ -55,6 +55,7 @@ try{
    const lang=page.locator('header button').filter({hasText:new RegExp('^'+language+'$')});await lang.click();
    await page.waitForTimeout(300);
    assert.equal(await lang.getAttribute('aria-pressed'),'true','language selection');
+   await page.locator('#top').getByText(language==='ID'?/selalu penuh kejutan[.]/i:/refuse to sit still[.]/i).first().waitFor({state:'visible',timeout:10000});
    const boxes=await page.locator('header nav').evaluate(nav=>Array.from(nav.children).filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};}));
    assert.ok(boxes.every(b=>b.left>=-1&&b.right<=width+1),JSON.stringify({width,language,boxes}));
    for(let i=1;i<boxes.length;i++)assert.ok(boxes[i-1].right<=boxes[i].left+1,JSON.stringify({width,language,boxes}));
