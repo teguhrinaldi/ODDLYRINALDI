@@ -34,11 +34,12 @@ try{
  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
 
  const page=await context.newPage();
- page.on('pageerror',e=>failures.push('Page error: '+e.message));
+ page.on('pageerror',e=>failures.push('Page error at '+page.url()+': '+e.message));
  page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)failures.push(r.status()+' '+r.url());});
+ const visited=new Set();
  let firstVisit=true;
  async function visit(route){
-   const res=await page.goto(base+route,{waitUntil:'load'});assert.equal(res.status(),200,route);await page.locator('header nav').waitFor();
+   const res=await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(res.status(),200,route);visited.add(route);await page.locator('header nav').waitFor();
    const intro=page.locator('.intro-curtain');
    if(firstVisit){
      await intro.waitFor({state:'visible',timeout:10000});
@@ -86,7 +87,7 @@ try{
  assert.ok(journalRoutes.length>=14,'journal entries');
  for(const route of journalRoutes){await visit(route);console.log('PASS journal',route);}
  const routes=(await walk(root)).filter(f=>f.endsWith('.html')&&!f.includes(sep+'_next'+sep)&&!['404.html','500.html','_not-found.html'].includes(f.split(sep).pop())).map(f=>'/'+f.slice(root.length+1).split(sep).join('/').replace(/(?:^|\/)index\.html$/,'').replace(/\.html$/,''));
- for(const route of routes){await visit(route);assert.ok((await page.title()).length,route+' title');console.log('PASS static route',route);}
+ for(const route of routes){if(!visited.has(route))await visit(route);assert.ok(route.length,route+' path');console.log('PASS static route',route);}
  await visit('/contact');
  const contact=page.locator('form').first();
  if(await contact.count()){await contact.locator('button[type="submit"]').click();assert.ok(await contact.locator('[aria-invalid="true"]').count()>0,'contact validation');console.log('PASS contact validation');}

@@ -1413,13 +1413,34 @@ export function LanguageProvider({
 				for (const added of record.addedNodes) translate(added);
 			}
 		});
-		translate(document.body);
-		observer.observe(document.body, {
-			subtree: true,
-			childList: true,
-			characterData: true,
-		});
-		return () => observer.disconnect();
+		// Leave the server-rendered DOM untouched until initial hydration and
+		// pending child mounts have settled. This also keeps locale changes
+		// from racing Next.js's streamed client boundaries.
+		let cancelled = false;
+		let frame = 0;
+		let timer = 0;
+		const start = () => {
+			frame = window.requestAnimationFrame(() => {
+				timer = window.setTimeout(() => {
+					if (cancelled) return;
+					translate(document.body);
+					observer.observe(document.body, {
+						subtree: true,
+						childList: true,
+						characterData: true,
+					});
+				}, 100);
+			});
+		};
+		if (document.readyState === 'complete') start();
+		else window.addEventListener('load', start, { once: true });
+		return () => {
+			cancelled = true;
+			window.removeEventListener('load', start);
+			window.cancelAnimationFrame(frame);
+			window.clearTimeout(timer);
+			observer.disconnect();
+		};
 	}, [language]);
 	const contextValue = useMemo(
 		() => ({ language, setLanguage: chooseLanguage }),
